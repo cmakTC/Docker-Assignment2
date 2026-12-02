@@ -1,0 +1,512 @@
+    1  history
+    2  ls
+    3  mkdir cloud-study
+    4  git clone git@github.com:cmakTC/cloud-study.git
+    5  ls
+    6  cd cloud-study/
+    7  ls
+    8  cd ..
+    9  cd docker-assignment-2/
+   10  mkdir docker-recovery-lab
+   11  cd docker-recovery-lab/
+   12  mkdir override backups
+   13  cat > Dockerfile << 'EOF'
+
+'
+'
+
+   14  cat > Dockerfile << 'EOF'
+
+'
+'
+
+
+
+
+
+
+:wq
+
+   15  ls
+   16  vim Dockerfile
+   17  ls
+   18  cat > Dockerfile << 'EOF'
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EOF
+
+   19  printf '<h1>Cloud Lab v1</h1>\n' > index.html
+   20  docker build -t recovery-web:1.0 .
+   21* printf '<h1>Cloud Lab v2</h1>\n' > index.html 
+   22  docker build -t recovery-web:2.0 .
+   23  docker network create --driver bridge recovery-net
+   24  docker volume create recovery-data
+   25  docker run -d --name recovery-old --network recovery-net --mount type=volume,source=recovery-data,target=/data recovery-web:1.0
+   26  docker exec recovery-old sh -c 'printf "record-001: approved\n" > /data/records.txt'
+   27  docker stop recovery-old
+   28  docker run -d --name recovery-web -p 127.0.0.1:8082:80 --mount "type=bind,source=$(pwd)/override,target=/usr/share/nginx/html,readonly" recovery-web:2.0
+   29  docker run -d --name recovery-client --network recovery-net alpine:3.22 sleep 7200
+   30  history > ../history.txt
+    1  ls
+    2  mkdir docker assignment
+    3  ls
+    4  cd assignment/
+    5  ls
+    6  git init
+    7  git branch -m main
+    8  git add README.md
+    9  git commit -m "first commit"
+   10  git branch -M main
+   11  git remote add origin https://github.com/cmakTC/Docker-Assignment.git
+   12  git push -u origin main
+   13  ls
+   14  ls -a
+   15  git echo "# Docker-Assignment" >> README.md
+   16  echo "# Docker-Assignment" >> README.md
+   17  ls
+   18  git add README.md 
+   19  git commit "First commit"
+   20  git commit -m "First commit"
+   21  git config --global --edit
+   22  ls
+   23  git push
+   24  git push -u origin main
+   25  git push
+   26  [200~echo "# Docker-Assignment" >> README.md~
+   27  git push --set-upstream origin main
+   28  sudo apt update && sudo apt install git -y
+   29  ssh-keygen -t ed25519 -C "Calvin.Mak@techconsulting.tech"
+   30  ls
+   31  cd assignment/
+   32  ls
+   33  ls -a
+   34  cat ~/.ssh/id_ed25519.pub
+   35  git push
+   36  git push --set-upstream origin main
+   37  ssh-keygen -t ed25519 -C "cmakTC@github.com"
+   38  y
+   39  ssh-keygen -t ed25519 -C "cmakTC@github.com"
+   40  cat ~/.ssh/id_ed25519.pub
+   41  ssh -T cmakTC@github.com
+   42  ssh-keygen -t ed25519 -C "Calvin.Mak@techconsulting.tech"
+   43  cat ~/.ssh/id_ed25519.pub
+   44  ssh -T Calvin.Mak@techconsulting.tech
+   45  ssh -T Calvin.Mak@techconsulting.tech@github.com
+   46  ssh -T git@github.com
+   47  ls
+   48  git push
+   49  git push --set-upstream origin main
+   50  git push
+   51  git push origin main
+   52  git remote
+   53  git remote set-url origin git@github.com:cmakTC/Docker-Assignment.git
+   54  ls
+   55  git push
+   56  git push --set-upstream origin main
+   57  ls
+   58  mkdir docker-lab
+   59  cd docker-lab/
+   60  vim index.html
+   61  vim DockerFile
+   62  ls
+   63  vim Dockerfile
+   64  docker
+   65  sudo apt install docker.io  
+   66  docker
+   67  docker build -t cloud-lab-web:1.0
+   68  docker ps
+   69  sudo docker biuld -t cloud-lab-web:1.0
+   70  sudo groupadd docker sudo
+   71  sudo useradd -aG  docker sudo
+   72  sudo usermod -aG  docker sudo
+   73  sudo usermod -aG sudo docker
+   74  groupadd docker
+   75  sudo usermod -aG sudo $USER
+   76  sudo usermod -aG docker $USER
+   77  cat /etc/docker
+   78  cat /etc/passwd
+   79  cat /etc/groups
+   80  cat /etc/group
+   81  groups docker
+   82  getent group docker
+   83  docker build -t cloud-lab-web:1.0
+   84  sudo docker build -t cloud-lab-web:1.0
+   85  reboot
+   86  sudo reboot
+   87  ls
+   88  cd assignment/
+   89  ls
+   90  cd docker-lab/
+   91  ls
+   92  git add .
+   93  git commit -m "Added dockerfile"
+   94  git push
+   95  ls
+   96  vim index.html
+   97  ls
+   98  docker build -t cloud-lab-web:1.0
+   99  cat Dockerfile 
+  100  docker
+  101  docker build -t cloud-lab-web:1.0
+  102  docker build -t cloud-lab-web:1.0 .
+  103  docker run -d --name lab-web -p 127.0.0.1:8080:80 cloud-lab-web:1.0
+  104  curl -fsS http://127.0.0.1:8080/
+  105  docker stop lab-web
+  106  docker ps -a
+  107  docker ps
+  108  docker ps -a
+  109  docker network create --driver bridge lab-net
+  110  docker network connect lab-net lab-web
+  111  docker run --rm --network lab-net alpine:3.22 wget -qO- http://lab-web/
+  112  wget: bad address 'lab-web'
+  113  sudo apt install wget
+  114  docker network inspect lab-net --format '{{range .Containers}}{{.Name}} {{end}}'
+  115  ls
+  116  cd ..
+  117  ls
+  118  cd docker-lab/
+  119  ls
+  120  docker network connect lab-net lab-web
+  121  docker run -d --name lab-web -p 127.0.0.1:8080:80 cloud-lab-web:1.0
+  122  docker ps
+  123  docker start lab-web
+  124  ls
+  125  ps
+  126  docker ps
+  127  docker network connect lab-net lab-web
+  128  docker network inspect lab-net --format '{{range .Containers}}{{.Name}} {{end}}'
+  129  docker run --rm --network lab-net alpine:3.22 wget -qO- http://lab-web/
+  130  docker disconnect lab-net
+  131  docker network disconnect lab-net
+  132  docker network disconnect lab-net lab-web
+  133  docker network ps
+  134  docker network
+  135  docker network ls
+  136  docker run --rm --network lab-net alpine:3.22 wget -qO- http://lab-web/
+  137  docker network connect lab-net lab-web
+  138  docker volume create lab-data
+  139  docker run -d --name lab-writer --mount type=volume,source=lab-data,target=/data alpine:3.22 sleep 3600
+  140  docker exec lab-writer sh -c 'echo "saved in volume" > /data/notes.txt'
+  141  docker exec lab-writer sh -c 'echo "saved in container" > /tmp/local.txt'
+  142  docker stop lab-writer
+  143  ls
+  144  cat /data/notes.txt
+  145  cat /tmp/local.txt
+  146  docker run -d --name lab-writer --mount type=volume,source=lab-data,target=/data alpine:3.22 sleep 3600
+  147  docker exec lab-writer cat /data/notes.txt
+  148  docker start lab-writer
+  149  docker exec lab-writer cat /data/notes.txt
+  150  docker exec lab-writer cat /tmp/local.txt
+  151  docker stop lab-writer
+  152  docker rm lab-writer
+  153  docker run -d --name lab-writer --mount type=volume,source=lab-data,target=/data alpine:3.22 sleep 3600
+  154  docker exec lab-writer cat /data/notes.txt
+  155  docker exec lab-writer cat /tmp/local.txt
+  156  docker volume inspect labdata
+  157  docker volume inspect lab-data
+  158  ls
+  159  cd assignment/
+  160  ls
+  161  cd docker-lab/
+  162  ls
+  163  vim site/index.html
+  164  sudo vim site/index.html
+  165  touch site/index.html
+  166  mkdir index
+  167  rm index
+  168  rm -rf index
+  169  mkdir site >> echo "<h1>This is a new website</h1>" >> site/index.html
+  170  mkdir site && echo "<h1>This is a new website</h1>" > site/index.html
+  171  cat site/index.html
+  172  docker run -d --name lab-bind -p 127.0.0.1:8081:80 --mount "type=bind,source=$(pwd)/site,target=/usr/share/nginx/html,readonly" cloud-lab-web:1.0
+  173  curl -fsS http://127.0.0.1:8081/
+  174  docker ps
+  175  curl -fsS http://127.0.0.1:8081/
+  176  history
+  177  history > ../history.txt
+  178  cat ../history.txt
+  179  docker inspect lab-bind
+  180  docker inspect lab-bind > ../lab-bind.txt
+  181  ls
+  182  vim site/index.html
+  183  curl -fsS http://127.0.0.1:8081/
+  184  docker stop lab-bind
+  185  docker rm lab-bind
+  186  docker run -d --name lab-bind -p 127.0.0.1:8081:80 cloud-lab-web:1.0
+  187  curl -fsS http://127.0.0.1:8081/
+  188  cat site/index.htm
+  189  cat site/index.html
+  190  history > ../history.txt
+  191  cat ../history.txt
+  192  git status
+  193  git add .
+  194  git status
+  195  git restore echo
+  196  git status
+  197  git reset echo
+  198  git status
+  199  ls
+  200  rm echo
+  201  ls
+  202  git add .
+  203  cd ..
+  204  ls
+  205  git add .
+  206  git status
+  207  git commit -m "Added docker lab data"
+  208  git push
+  209  cat site/index.html
+  210  ls
+  211  cd docker-lab/
+  212  ls
+  213  cd docker-lab/
+  214  cat site/index.html
+  215  docker run -d --name lab-bind -p 127.0.0.1:8081:80 --mount "type=bind,source=$(pwd)/site,target=/usr/share/nginx/html,readonly" cloud-lab-web:1.0
+  216  curl -fsS http://127.0.0.1:8081/
+  217  docker ps
+  218  docker start lab-web
+  219  docker ps
+  220  docker ps -a
+  221  docker stop lab-writer
+  222  docker ps
+  223  docker stop 65c1fa9cc22f
+  224  docker stop lab-web
+  225  docker ps
+  226  docker ps -a
+  227  docker remove lab-bind
+  228  docker
+  229  docker rm lab-data
+  230  docker rm lab-bind
+  231  docker run -d --name lab-bind -p 127.0.0.1:8081:80 --mount "type=bind,source=$(pwd)/site,target=/usr/share/nginx/html,readonly" cloud-lab-web:1.0
+  232  curl -fsS http://127.0.0.1:8081/
+  233  ls
+  234  cd site/
+  235  ls
+  236  vim index.html
+  237  cd ..
+  238  curl -fsS http://127.0.0.1:8081/
+  239  docker stop lab-bind
+  240  docker rm lab-bind
+  241  docker run -d --name lab-bind -p 127.0.0.1:8081:80 cloud-lab-web:1.0
+  242  docker ps
+  243  curl -fsS http://127.0.0.1:8081/
+  244  cat site/index.html
+  245  docker stop lab-web lab-writer lab-bind
+  246  docker rm lab-web lab-writer lab-bind
+  247  docker network rm lab-net
+  248  docker volume rm lab-data
+  249  docker ps
+  250  git status
+  251  git config
+  252  git config --global
+  253  git 
+  254  git config --help
+  255  git config --global user.name="cmakTC"
+  256  git config --global user.name "cmakTC"
+  257  git config --global user.email "Calvin.Mak@techconsulting.tech"
+  258  ls
+  259  cd assignment/
+  260  ls
+  261  git status
+  262  cd ..
+  263  ls
+  264  mkdir docker-assignment-2
+  265  sudo apt update && sudo apt install googler
+  266  reboot
+  267  sudo reboot
+  268  history
+  269  ls
+  270  mkdir cloud-study
+  271  git clone git@github.com:cmakTC/cloud-study.git
+  272  ls
+  273  cd cloud-study/
+  274  ls
+  275  cd ..
+  276  cd docker-assignment-2/
+  277  mkdir docker-recovery-lab
+  278  cd docker-recovery-lab/
+  279  mkdir override backups
+  280  cat > Dockerfile << 'EOF'
+  281  '
+  282  '
+  283  cat > Dockerfile << 'EOF'
+  284  '
+  285  '
+  286  :wq
+  287  ls
+  288  vim Dockerfile
+  289  ls
+  290  cat > Dockerfile << 'EOF'
+  291  FROM nginx:alpine
+  292  COPY index.html /usr/share/nginx/html/index.html
+  293  EOF
+  294  printf '<h1>Cloud Lab v1</h1>\n' > index.html
+  295  docker build -t recovery-web:1.0 .
+  296  printf '<h1>Cloud Lab v2</h1>\n' > index.html 
+  297  docker build -t recovery-web:2.0 .
+  298  docker network create --driver bridge recovery-net
+  299  docker volume create recovery-data
+  300  docker run -d --name recovery-old --network recovery-net --mount type=volume,source=recovery-data,target=/data recovery-web:1.0
+  301  docker exec recovery-old sh -c 'printf "record-001: approved\n" > /data/records.txt'
+  302  docker stop recovery-old
+  303  docker run -d --name recovery-web -p 127.0.0.1:8082:80 --mount "type=bind,source=$(pwd)/override,target=/usr/share/nginx/html,readonly" recovery-web:2.0
+  304  docker run -d --name recovery-client --network recovery-net alpine:3.22 sleep 7200
+  305  history > ../history.txt
+  306  curl -i http://127.0.0.1:8082/
+  307  docker exec recovery-client wget -O- http://recovery-web/
+  308  docker logs --tail 20 recovery-web
+  309  docker ps
+  310  curl -i http://127.0.0.1:8082/
+  311  ls -l
+  312  sudo chmod 777 ubuntu
+  313  sudo chmod 777 . ubuntu
+  314  sudo chmod 777 .
+  315  curl -i http://127.0.0.1:8082/
+  316  sudo curl -i http://127.0.0.1:8082/
+  317  ls
+  318  cat index.html
+  319  docker run --rm nginx:alpine cat /usr/share/nginx/html/index.html
+  320  docker inspect recovery-web
+  321  docker ps
+  322  docker stop recovery-web
+  323  docker run -d --name recovery-web2 -p 127.0.0.1:8083:80 --mount "type=bind,source=$(pwd),target=/usr/share/nginx/html,readonly" recovery-web:2.0
+  324  sudo curl -i http://127.0.0.1:8083/
+  325  docker stop recovery-web2
+  326  docker network inspect recovery-web
+  327  docker network inspect recovery-client
+  328  docker network
+  329  docker network ls
+  330  docker network inspect recovery-net
+  331  docker ps
+  332  docker run -d --name recovery-web -p 127.0.0.1:8082:80 --mount "type=bind,source=$(pwd)/override,target=/usr/share/nginx/html,readonly" recovery-web:2.0
+  333  docker ps -a
+  334  docker start recovery-web
+  335  docker network inspect recovery-net
+  336  docker exec recovery-client wget -O- http://recovery-web/
+  337  docker logs --tail 20 recovery-web
+  338  ls
+  339  vim override/index.html
+  340  docker ps
+  341  docker ps -l
+  342  docker ps -a
+  343  ls
+  344  cd cloud-study/
+  345  ls
+  346  cd Docker/
+  347  ls
+  348  cd docker-compose-lab/
+  349  ls
+  350  cd ..
+  351  ls
+  352  cd ..
+  353  ls
+  354  cd ..
+  355  ls
+  356  cd docker
+  357  cd ..
+  358  cd docker-assignment-2/
+  359  ls
+  360  cd docker-recovery-lab/
+  361  ls
+  362  cd override/
+  363  ls
+  364  cat index.html 
+  365  cd ..
+  366  docker start recovery-client
+  367  docker start recovery-web
+  368  docker ps
+  369  curl -i 127.0.0.1:8082
+  370  docker network connect recovery-web recovery-net
+  371  docker network connect recovery-net recovery-web
+  372  docker exec recovery-client wget -O- http://recovery-web/
+  373  docker rm -f recovery-web
+  374  docker run -d --name recovery-web --network recovery-net -p 172.0.0.1:8082:80 recovery-web:2.0
+  375  curl -i 172.0.0.1:8082
+  376  docker ps
+  377  docker run -d --name recovery-web --network recovery-net -p 172.0.0.1:8082:80 recovery-web:2.0
+  378  docker ps -a
+  379  docker rm recovery-web2
+  380  ls
+  381  docker run -d --name recovery-web --network recovery-net -p 172.0.0.1:8082:80 recovery-web:2.0
+  382  docker rm -f recovery-web
+  383  ls
+  384  docker run -d --name recovery-web --network recovery-net -p 172.0.0.1:8082:80 recovery-web:2.0
+  385  docker run -d --name recovery-web --network recovery-net -p 127.0.0.1:8082:80 recovery-web:2.0
+  386  docker rm recovery-web
+  387  docker run -d --name recovery-web --network recovery-net -p 127.0.0.1:8082:80 recovery-web:2.0
+  388  curl -i 127.0.0.1:8082
+  389  cat override/index.html
+  390  docker rm -f recovery-web
+  391  docker run -d --name recovery-web   --network recovery-net   -p 127.0.0.1:8082:80   recovery-web:1.0
+  392  curl -i 127.0.0.1:8082
+  393  docker inspect recovery-web
+  394  docker rm -f recovery-old
+  395  ls
+  396  docker run -rm -d --mount type="volume" source="recovery-data" target="/data", readonly
+  397  docker run -rm -it --mount type="volume" source="recovery-data" target="/data", readonly
+  398  docker run -rm -it --mount type="volume" source="recovery-data" target="/data", readonly alpine:3.22
+  399  docker run -rm -it \ --mount type="volume" source="recovery-data" target="/data", \ readonly alpine:3.22
+  400  ls
+  401  docker run --rm -it \ --mount type="volume" source="recovery-data" target="/data", \ readonly alpine:3.22
+  402  docker run --rm -it \ --mount type="volume" source="recovery-data" target="/data",  readonly \ alpine:3.22
+  403  docker run --rm -it  --mount type="volume" source="recovery-data" target="/data",  readonly  alpine:3.22
+  404  docker run --rm -it  --mount type="volume" source="recovery-data" target"/data, readonly  alpine:3.22
+  405  "
+  406  docker run --rm -it  --mount type="volume" source="recovery-data" target=/data, readonly  alpine:3.22
+  407  docker run --rm -it  --mount type="volume", source="recovery-data", target=/data, readonly  alpine:3.22
+  408  docker run --rm -it  --mount "type=volume, source="recovery-data", target=/data, readonly"  alpine:3.22
+  409  docker run --rm -it  --mount "type=volume,source=recovery-data,target=/data, readonly"  alpine:3.22
+  410  docker run --rm -it --mount "type=volume,source=recovery-data,target=/data,readonly"  alpine:3.22
+  411  docker run --rm --mount type=volume,source=recovery-data,target=/data,readonly --mount type=bind,"$(pwd)/backups",target=/backup alpine:3.22 tar -czf /backup/records.tar.gz -C /data records.txt
+  412  docker run --rm --mount type=volume,source=recovery-data,target=/data,readonly --mount type=bind,source="$(pwd)/backups",target=/backup alpine:3.22 tar -czf /backup/records.tar.gz -C /data records.txt
+  413  ls
+  414  cd docker
+  415  cd //
+  416  ls
+  417  cd ..
+  418  ls
+  419  cd ~
+  420  ls
+  421  cd docker-assignment-2/
+  422  ls
+  423  cd ..
+  424  cd assignment/
+  425  ls
+  426  cd docker-lab/
+  427  la
+  428  ls
+  429  cd ..
+  430  ls
+  431  cd ..
+  432  ls
+  433  cd docker
+  434  l
+  435  ls
+  436  ls -a
+  437  cd ..
+  438  cd docker
+  439  ls
+  440  cd ..
+  441  cd docker-assignment-2/
+  442  ls
+  443  cd docker-recovery-lab/
+  444  ls
+  445  docker run --rm --mount type=volume,source=recovery-data,target=/data,readonly --mount type=bind,source="$(pwd)/backups",target=/backup alpine:3.22 tar -czf /backup/records.tar.gz -C /data records.txt
+  446  docker run --rm   --mount type=volume,source=recovery-data,target=/data,readonly   --mount type=bind,source="$(pwd)/backups",target=/backups   alpine:3.22 sh -c 'cat /data/records.txt && sha256sum /data/records.txt > /backups/records.txt.sha256'
+  447  cat backups/records.txt.sha256
+  448  docker run --rm   --mount type=volume,source=recovery-data,target=/data,readonly   --mount type=bind,source="$(pwd)/backups",target=/backups   alpine:3.22
+  449  docker run --rm -it  --mount type=volume,source=recovery-data,target=/data,readonly   --mount type=bind,source="$(pwd)/backups",target=/backups   alpine:3.22
+  450  tar -tzvf backups/records.tar.gz
+  451  docker volume create recovery-restored
+  452  docker run --rm   --mount type=bind,source="$(pwd)/backups",target=/backup,readonly   --mount type=volume,source=recovery-restored,target=/data   alpine:3.22 tar -xzf /backup/records.tar.gz -C /data
+  453  Read the restored file from a fresh container and compare its checksum with
+  454  the one you saved. Keep recovery-data until you’ve checked the result.
+  455  docker run --rm   --mount type=volume,source=recovery-restored,target=/data,readonly   alpine:3.22 sh -c 'cat /data/records.txt && sha256sum /data/records.txt'
+  456  docker run --rm -it --mount type=volume,source=recovery-restored,target=/data,readonly   alpine:3.22
+  457  docker run --rm   --mount type=volume,source=recovery-restored,target=/data,readonly   --mount type=bind,source="$(pwd)/backups",target=/backups,readonly   alpine:3.22 sh -c 'cat /data/records.txt && sha256sum -c /backups/records.txt.sha256'
+  458  ls
+  459  ls -a
+  460  cd ..
+  461  ls
+  462  ls 0a
+  463  history >> history.txt
